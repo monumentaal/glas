@@ -131,7 +131,11 @@ function bindSearch(){
 
         if(e.key!=='Enter') return;
 
-        let query=this.value.toLowerCase().trim();
+        let searchTerm=this.value.trim();
+        let query=searchTerm.toLowerCase();
+        if(!searchTerm) return;
+
+        
         searchResults=[];
 
         layersList.forEach(function(layer){
@@ -149,7 +153,14 @@ function bindSearch(){
                 }
             });
         });
-
+if(window._paq){
+    window._paq.push([
+        'trackSiteSearch',
+        searchTerm,
+        false,
+        searchResults.length
+    ]);
+}
         showResultsList();
 
         if(searchResults.length > 0){
