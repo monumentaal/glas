@@ -427,6 +427,28 @@ function zoomToResult(i){
 }
 
 function selectSearchResult(i){
+
+    let f = searchResults[i];
+
+    if(f && window._paq){
+
+        let plaats = f.get('plaats') || '';
+        let gebouw = f.get('gebouw') ||
+                     f.get('kerk') ||
+                     f.get('titel') || '';
+
+        let naam = plaats + ' - ' + gebouw;
+
+        let zoekterm = document.getElementById('searchBox').value;
+
+        window._paq.push([
+            'trackEvent',
+            'Zoekresultaten',
+            'Punt aangeklikt',
+            zoekterm + ' → ' + naam
+        ]);
+    }
+
     zoomToResult(i);
     return false;
 }
