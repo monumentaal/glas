@@ -131,11 +131,11 @@ function bindSearch(){
 
         if(e.key!=='Enter') return;
 
+        e.preventDefault();
+
         let searchTerm=this.value.trim();
         let query=searchTerm.toLowerCase();
-        if(!searchTerm) return;
 
-        
         searchResults=[];
 
         layersList.forEach(function(layer){
@@ -146,21 +146,34 @@ function bindSearch(){
             if(!source.getFeatures) return;
 
             source.getFeatures().forEach(function(f){
-                searchFeature(f,query);
+
+                if(searchTerm){
+                    searchFeature(f,query);
+                } else {
+                    searchResults.push(f);
+                }
 
                 if(f.get('features')){
-                    f.get('features').forEach(inner=>searchFeature(inner,query));
+                    f.get('features').forEach(function(inner){
+                        if(searchTerm){
+                            searchFeature(inner,query);
+                        } else {
+                            searchResults.push(inner);
+                        }
+                    });
                 }
             });
         });
-if(window._paq){
-    window._paq.push([
-        'trackSiteSearch',
-        searchTerm,
-        false,
-        searchResults.length
-    ]);
-}
+
+        if(window._paq){
+            window._paq.push([
+                'trackSiteSearch',
+                searchTerm || '(alle punten)',
+                false,
+                searchResults.length
+            ]);
+        }
+
         showResultsList();
 
         if(searchResults.length > 0){
@@ -169,6 +182,7 @@ if(window._paq){
         }
     });
 }
+
 
 function searchFeature(f,query){
 
